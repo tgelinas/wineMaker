@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Politique de confidentialité — WineMaker</title>
+  <meta name="description" content="Politique de confidentialité de l’application WineMaker pour Android." />
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #faf8fc;
+      --fg: #1c1b1f;
+      --muted: #49454f;
+      --accent: #6750a4;
+      --card: #fff;
+      --border: #e7e0ec;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #141218;
+        --fg: #e6e1e5;
+        --muted: #cac4d0;
+        --accent: #d0bcff;
+        --card: #211f26;
+        --border: #49454f;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.55;
+      max-width: 44rem;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 3rem;
+      background: var(--bg);
+      color: var(--fg);
+    }
+    h1 { font-size: 1.45rem; font-weight: 700; margin: 0 0 0.35rem; }
+    .meta { color: var(--muted); font-size: 0.95rem; margin: 0 0 1rem; }
+    .meta strong { color: var(--fg); }
+    .lang { margin-bottom: 1.5rem; font-size: 0.92rem; }
+    h2 { font-size: 1.15rem; margin: 2rem 0 0.65rem; color: var(--accent); }
+    h3 { font-size: 1.02rem; margin: 1.35rem 0 0.45rem; }
+    p { margin: 0 0 0.85rem; }
+    ul { margin: 0 0 1rem; padding-left: 1.35rem; }
+    li { margin-bottom: 0.4rem; }
+    hr { border: none; border-top: 1px solid var(--border); margin: 1.75rem 0; }
+    a { color: var(--accent); }
+    code { font-size: 0.88em; background: var(--border); padding: 0.1em 0.35em; border-radius: 4px; }
+    .disclaimer { font-size: 0.9rem; color: var(--muted); font-style: italic; margin-top: 2rem; }
+    footer { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--border); font-size: 0.9rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <h1>Politique de confidentialité — WineMaker</h1>
+  <p class="meta"><strong>Application :</strong> WineMaker (Android — package <code>com.winemaker.app</code>)<br />
+  <strong>Dernière mise à jour :</strong> 30 mars 2026</p>
+  <p class="lang"><a href="privacy_policy_winemaker_en.html">English version</a> · <a href="suppression-compte.html">Suppression de compte</a></p>
+
+  <h2>1. Introduction</h2>
+  <p>La présente politique décrit comment <strong>WineMaker</strong> (« l’application ») traite les données personnelles lorsque vous l’utilisez.</p>
+  <p><strong>Responsable du traitement :</strong><br />Tommy Gélinas</p>
+  <p><strong>Contact confidentialité :</strong><br /><a href="mailto:tgelinas@concepts3dg.com">tgelinas@concepts3dg.com</a></p>
+  <p>En utilisant l’application, vous acceptez les pratiques décrites ci-dessous dans la mesure où la loi l’exige et sous réserve des choix que vous faites (compte, permissions, paramètres système).</p>
+
+  <hr />
+
+  <h2>2. Données collectées et sources</h2>
+
+  <h3>2.1 Compte et authentification</h3>
+  <ul>
+    <li><strong>Connexion par e-mail et mot de passe :</strong> adresse e-mail et identifiant de compte gérés par <strong>Google Firebase Authentication</strong>.</li>
+    <li><strong>Connexion avec Google :</strong> identifiant de compte Google, nom et adresse e-mail tels que fournis par Google dans le cadre du flux « Se connecter avec Google », conformément à la <a href="https://policies.google.com/privacy">politique de confidentialité de Google</a>.</li>
+  </ul>
+
+  <h3>2.2 Données que vous saisissez dans l’application</h3>
+  <p>Les informations que vous enregistrez sont stockées dans une base <strong>Cloud Firestore</strong> associée à votre compte, notamment :</p>
+  <ul>
+    <li>recettes, productions, inventaire, événements de calendrier ;</li>
+    <li>préférences affichées dans le profil (ex. nom affiché) ;</li>
+    <li>le cas échéant, contenu lié au <strong>marché</strong> (recettes publiques, évaluations, réponses), selon les fonctionnalités que vous utilisez.</li>
+  </ul>
+  <p>Ces données sont liées à un <strong>identifiant utilisateur unique</strong> (UID Firebase) et, le cas échéant, à un indicateur de publication publique pour les recettes partagées.</p>
+
+  <h3>2.3 Notifications</h3>
+  <ul>
+    <li><strong>Notifications locales</strong> (rappels de production / calendrier) : planifiées sur votre appareil ; le contenu des rappels dépend des données que vous avez saisies.</li>
+    <li><strong>Notifications push (Firebase Cloud Messaging)</strong> : un <strong>jeton d’appareil</strong> peut être enregistré sur votre profil utilisateur dans Firestore afin de pouvoir vous adresser des messages via les serveurs de Google, lorsque cette fonctionnalité est activée et que vous avez accordé les autorisations nécessaires sur l’appareil.</li>
+  </ul>
+
+  <h3>2.4 Publicité (Google AdMob)</h3>
+  <p>Si les publicités sont affichées dans l’application (sauf si vous avez souscrit à une option « sans publicité » le cas échéant), <strong>Google</strong> peut traiter des données liées à la publicité, notamment un <strong>identifiant publicitaire</strong> et des informations techniques (appareil, interactions), conformément à la <a href="https://policies.google.com/privacy">politique Google AdMob / annonces</a> et aux paramètres de personnalisation des annonces sur votre appareil et votre compte Google.</p>
+
+  <h3>2.5 Achats intégrés (Google Play)</h3>
+  <p>Les achats effectués via <strong>Google Play Billing</strong> sont traités par <strong>Google</strong>. Nous ne recevons pas vos données bancaires complètes ; nous pouvons recevoir un statut d’achat ou d’abonnement nécessaire pour activer les fonctionnalités associées (ex. suppression des publicités).</p>
+
+  <h3>2.6 Sécurité et intégrité (Firebase App Check)</h3>
+  <p>L’application peut utiliser <strong>Firebase App Check</strong> pour limiter les abus et protéger les backends Google associés au projet.</p>
+
+  <h3>2.7 Dictée vocale</h3>
+  <p>Si vous utilisez la <strong>dictée vocale</strong>, l’audio ou sa transcription peut être traité par les <strong>services de reconnaissance vocale du système</strong> (ex. Google sur Android, Apple sur iOS), selon votre appareil et sa configuration. Ce traitement relève des conditions du fabricant du système d’exploitation et, le cas échéant, de Google ou Apple.</p>
+
+  <h3>2.8 Données stockées localement sur l’appareil</h3>
+  <p>Certaines préférences (ex. thème, heure des rappels) peuvent être enregistrées via le stockage local de l’appareil (<strong>SharedPreferences</strong>). Elles ne sont pas synchronisées sur nos serveurs sauf mention contraire explicite dans l’application.</p>
+
+  <h3>2.9 Mesure d’audience (Firebase Analytics)</h3>
+  <p>L’application utilise <strong>Google Analytics for Firebase</strong> pour des statistiques d’usage <strong>agrégées</strong> (parcours d’écrans lorsque les routes sont nommées, événements personnalisés éventuels, etc.). Un identifiant utilisateur côté Analytics peut être associé à votre <strong>UID Firebase</strong> (identifiant technique, distinct de votre adresse e-mail). Ces données sont traitées par <strong>Google</strong> selon sa <a href="https://policies.google.com/privacy">politique de confidentialité</a>. Vous pouvez agir sur la publicité personnalisée et le suivi depuis les <strong>paramètres de votre appareil</strong> et de votre <strong>compte Google</strong>.</p>
+
+  <h3>2.10 Rapports de plantages (Firebase Crashlytics)</h3>
+  <p>L’application utilise <strong>Firebase Crashlytics</strong> (Google) pour recevoir des <strong>rapports de plantages</strong> et certaines <strong>erreurs non interceptées</strong> sur Android et iOS, afin d’améliorer la stabilité. Les rapports peuvent inclure des traces d’exécution (stack traces), le type d’appareil, la version de l’app et, si vous êtes connecté, le même <strong>identifiant utilisateur technique</strong> (UID Firebase) que pour Analytics. En build de <strong>développement</strong>, l’envoi à Crashlytics est en général <strong>désactivé</strong> pour limiter le bruit. Les données sont traitées par Google selon sa politique de confidentialité. Déclarez Crashlytics dans la fiche <strong>Sécurité des données</strong> du Play Console (souvent sous « diagnostics » / « crash logs »).</p>
+
+  <hr />
+
+  <h2>3. Finalités du traitement</h2>
+  <p>Nous utilisons les données pour :</p>
+  <ul>
+    <li>créer et gérer votre compte ;</li>
+    <li>fournir les fonctions de WineMaker (suivi œnologique, calendrier, inventaire, marché, etc.) ;</li>
+    <li>synchroniser vos données entre appareils via le cloud ;</li>
+    <li>envoyer des notifications locales et, si applicable, des notifications push ;</li>
+    <li><strong>mesurer l’audience et l’usage de l’application</strong> (Firebase Analytics, via Google) ;</li>
+    <li><strong>diagnostiquer les plantages et erreurs</strong> pour corriger l’application (Firebase Crashlytics, via Google) ;</li>
+    <li>afficher de la publicité et mesurer son efficacité (via Google), sauf désactivation liée à un achat ou aux réglages applicables ;</li>
+    <li>traiter les achats intégrés via Google Play ;</li>
+    <li>assurer la sécurité, prévenir la fraude et respecter nos obligations légales.</li>
+  </ul>
+
+  <hr />
+
+  <h2>4. Base légale (notamment RGPD)</h2>
+  <p>Selon les situations :</p>
+  <ul>
+    <li><strong>Exécution d’un contrat</strong> ou mesures précontractuelles : fourniture du service lorsque vous créez un compte et utilisez les fonctions synchronisées.</li>
+    <li><strong>Intérêt légitime</strong> : sécurité, lutte contre les abus, amélioration du service dans le respect de vos droits.</li>
+    <li><strong>Consentement</strong> : lorsque la loi l’exige (ex. certaines notifications, cookies ou équivalents sur le Web si vous déployez une version navigateur ; publicité personnalisée selon les exigences locales).</li>
+    <li><strong>Obligation légale</strong> : lorsque la loi nous y contraint.</li>
+  </ul>
+
+  <hr />
+
+  <h2>5. Destinataires et sous-traitance</h2>
+  <p>Les données hébergées dans <strong>Firebase / Google Cloud</strong> sont traitées par <strong>Google Ireland Limited</strong> (ou autre entité Google applicable selon votre résidence), en qualité de <strong>sous-traitant</strong> ou d’acteur distinct selon les services (voir la documentation Google).</p>
+  <p><strong>Google Play</strong>, <strong>Google Payments</strong> et <strong>AdMob</strong> traitent également des données en tant que responsables ou co-responsables selon les cas, sous leur propres politiques.</p>
+  <p>Nous ne vendons pas vos données personnelles à des tiers au sens habituel du « vente de données ».</p>
+
+  <hr />
+
+  <h2>6. Transferts hors de l’Espace économique européen</h2>
+  <p>Google peut traiter des données dans des pays situés en dehors de l’EEE, avec les garanties prévues par la réglementation applicable (clauses contractuelles types, décisions d’adéquation, etc.). Référez-vous à la <a href="https://policies.google.com/privacy">politique de confidentialité de Google</a>.</p>
+
+  <hr />
+
+  <h2>7. Durée de conservation</h2>
+  <ul>
+    <li><strong>Compte et données Firestore :</strong> conservées tant que le compte est actif ; vous pouvez demander la suppression (voir section 9). Certaines données peuvent être conservées après fermeture si la loi l’impose.</li>
+    <li><strong>Jetons FCM :</strong> mis à jour ou supprimés lors de la déconnexion ou du remplacement de l’appareil, selon le fonctionnement technique de l’application.</li>
+    <li><strong>Données publicitaires :</strong> selon les durées définies par Google et vos réglages.</li>
+  </ul>
+
+  <hr />
+
+  <h2>8. Sécurité</h2>
+  <p>Nous mettons en œuvre des mesures techniques et organisationnelles raisonnables (authentification, règles d’accès côté serveur, chiffrement en transit via HTTPS/TLS pour les services Google, etc.). Aucun système n’est toutefois exempt de risque.</p>
+
+  <hr />
+
+  <h2>9. Vos droits</h2>
+  <p>Dans les conditions prévues par le <strong>RGPD</strong> et les lois locales applicables, vous pouvez exercer vos droits d’<strong>accès</strong>, de <strong>rectification</strong>, d’<strong>effacement</strong>, de <strong>limitation</strong>, d’<strong>opposition</strong>, de <strong>portabilité</strong>, et retirer votre <strong>consentement</strong> lorsqu’il sert de base légale.</p>
+  <p><strong>Pour exercer vos droits :</strong> contactez-nous à l’adresse indiquée en section 1. Si vous estimez que vos droits ne sont pas respectés, vous pouvez introduire une réclamation auprès de l’autorité de protection des données de votre pays (en France : la CNIL, <a href="https://www.cnil.fr">www.cnil.fr</a>).</p>
+  <p><strong>Suppression du compte :</strong> depuis l’application Android, menu <strong>Paramètres</strong>, section <strong>Compte et données</strong>, puis <strong>Supprimer le compte et les données</strong>. Cette action supprime définitivement le compte Firebase Authentication, le profil cloud, les recettes, productions, inventaire, événements de calendrier et les avis / réponses du marché vous appartenant, annule les rappels locaux associés et retire le jeton de notification push. Une confirmation par mot de passe ou Google peut être demandée par Firebase. Sur le Web, cette suppression n’est pas proposée dans l’app : contactez-nous à l’adresse de la section 1 si besoin. Voir aussi la page <a href="suppression-compte.html">Suppression de compte</a>.</p>
+
+  <hr />
+
+  <h2>10. Enfants</h2>
+  <p>WineMaker ne s’adresse pas aux enfants de moins de <strong>13 ans</strong> (ou l’âge minimum requis dans votre juridiction). Nous ne collectons pas sciemment de données auprès d’enfants. Si vous êtes parent et pensez que votre enfant nous a transmis des données, contactez-nous pour que nous puissions les supprimer.</p>
+
+  <hr />
+
+  <h2>11. Modifications</h2>
+  <p>Nous pouvons modifier cette politique pour refléter l’évolution de l’application ou des obligations légales. La date de « dernière mise à jour » en tête de document sera révisée. Pour les changements importants, nous pourrons vous informer par un message dans l’application ou par e-mail lorsque c’est possible.</p>
+
+  <hr />
+
+  <h2>12. Liens utiles</h2>
+  <ul>
+    <li><a href="https://policies.google.com/privacy">Règles de confidentialité de Google</a></li>
+    <li><a href="https://play.google.com/intl/fr_fr/about/play-terms/">Conditions d’utilisation de Google Play</a></li>
+    <li><a href="https://firebase.google.com/support/privacy">Informations Firebase / Google Cloud</a></li>
+  </ul>
+
+  <hr />
+
+  <p class="disclaimer">Document fourni à titre d’aide à la conformité. Il ne constitue pas un avis juridique. Faites relire par un professionnel si votre activité est soumise à des contraintes fortes (santé, enfants, B2B, etc.).</p>
+
+  <footer>
+    <p><strong>WineMaker</strong> · <a href="privacy_policy_winemaker_en.html">English</a> · <a href="suppression-compte.html">Suppression de compte</a></p>
+  </footer>
+</body>
+</html>
