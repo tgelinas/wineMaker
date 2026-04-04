@@ -54,8 +54,8 @@
 <body>
   <h1>Privacy Policy — WineMaker</h1>
   <p class="meta"><strong>App:</strong> WineMaker (Android — package <code>com.winemaker.app</code>)<br />
-  <strong>Last updated:</strong> March 30, 2026</p>
-  <p class="lang"><a href="politique_confidentialite_winemaker.html">Version française</a> · <a href="account-deletion.html">Account deletion</a></p>
+  <strong>Last updated:</strong> March 28, 2026</p>
+  <p class="lang"><a href="politique_confidentialite_winemaker.html">Version française</a> · <a href="#subscription">Subscription</a> · <a href="account-deletion.html">Account deletion</a></p>
 
   <h2>1. Introduction</h2>
   <p>This policy describes how <strong>WineMaker</strong> (“the app”) processes personal data when you use it.</p>
@@ -74,25 +74,29 @@
   </ul>
 
   <h3>2.2 Information you enter in the app</h3>
-  <p>Data you save is stored in <strong>Cloud Firestore</strong> linked to your account, including:</p>
+  <p>Depending on <strong>platform</strong> and <strong>subscription</strong> (see §2.11), data you save (recipes, production, inventory, calendar, profile, <strong>marketplace</strong> where applicable) is handled as follows:</p>
   <ul>
-    <li>recipes, production batches, inventory, calendar events;</li>
-    <li>profile preferences (e.g. display name);</li>
-    <li>where applicable, <strong>marketplace</strong> content (public recipes, ratings, replies), depending on features you use.</li>
+    <li><strong>Web:</strong> stored in <strong>Cloud Firestore</strong> under your account (Firebase UID) and marketplace rules.</li>
+    <li><strong>Mobile app:</strong>
+      <ul>
+        <li><strong>Active “cloud sync” subscription</strong> (Google Play, where offered): personal winemaking data in <strong>Firestore</strong> for backup and sync.</li>
+        <li><strong>No active cloud subscription:</strong> that personal data in local <strong>SQLite</strong> only; <strong>marketplace</strong> content may remain in Firestore when you publish or interact.</li>
+      </ul>
+    </li>
   </ul>
-  <p>This data is tied to a <strong>unique user ID</strong> (Firebase UID) and, where relevant, a public-sharing flag for shared recipes.</p>
+  <p>Marketplace publishing on mobile may require an active subscription, depending on version and region.</p>
 
   <h3>2.3 Notifications</h3>
   <ul>
     <li><strong>Local notifications</strong> (production / calendar reminders): scheduled on your device; reminder content depends on data you entered.</li>
-    <li><strong>Push notifications (Firebase Cloud Messaging):</strong> a <strong>device token</strong> may be stored on your user profile in Firestore so messages can be delivered through Google’s servers when the feature is enabled and you grant the required device permissions.</li>
+    <li><strong>Push notifications (Firebase Cloud Messaging):</strong> on mobile, a <strong>device token</strong> may be stored on your <strong>profile document</strong> in Firestore <strong>when cloud sync is active</strong> (subscription), for delivery via Google’s servers if you grant permissions. Without cloud sync, the token is generally not kept in Firestore this way.</li>
   </ul>
 
   <h3>2.4 Ads (Google AdMob)</h3>
   <p>If ads are shown (unless you have purchased a “remove ads” option where available), <strong>Google</strong> may process ad-related data, including an <strong>advertising ID</strong> and technical or interaction data, under <a href="https://policies.google.com/privacy">Google’s / AdMob policies</a> and your device and Google account ad settings.</p>
 
-  <h3>2.5 In-app purchases (Google Play)</h3>
-  <p>Purchases through <strong>Google Play Billing</strong> are processed by <strong>Google</strong>. We do not receive your full payment card details; we may receive purchase or entitlement status needed to unlock features (e.g. ad removal).</p>
+  <h3>2.5 In-app purchases and subscriptions (Google Play)</h3>
+  <p>Purchases and <strong>subscriptions</strong> use <strong>Google Play Billing</strong>; <strong>Google</strong> handles payment, billing, and lifecycle. We do not receive full card details; the app receives <strong>entitlement status</strong> to enable <strong>cloud sync</strong>, <strong>ad removal</strong> where applicable, etc. See <strong>§2.11</strong>.</p>
 
   <h3>2.6 Security and integrity (Firebase App Check)</h3>
   <p>The app may use <strong>Firebase App Check</strong> to reduce abuse and protect Google backends tied to the project.</p>
@@ -101,13 +105,23 @@
   <p>If you use <strong>voice dictation</strong>, audio or transcription may be processed by <strong>the device’s speech recognition services</strong> (e.g. Google on Android, Apple on iOS), depending on your device and settings. That processing is governed by the OS vendor and, where applicable, Google or Apple.</p>
 
   <h3>2.8 Data stored only on your device</h3>
-  <p>Some preferences (e.g. theme, reminder time) may be stored locally (<strong>SharedPreferences</strong>). They are not synced to our servers unless the app clearly states otherwise.</p>
+  <p>Besides <strong>SQLite</strong> for winemaking data without cloud sync (or after local migration — §2.11), <strong>preferences</strong> (theme, reminders) use <strong>SharedPreferences</strong>, not synced unless stated.</p>
 
   <h3>2.9 Analytics (Firebase Analytics)</h3>
   <p>The app uses <strong>Google Analytics for Firebase</strong> for <strong>aggregated</strong> usage statistics (screen flows where routes are named, optional custom events, etc.). An Analytics user identifier may be linked to your <strong>Firebase UID</strong> (a technical ID, not your email). Google processes this data under its <a href="https://policies.google.com/privacy">Privacy Policy</a>. You can adjust personalized ads and related controls in your <strong>device</strong> and <strong>Google account</strong> settings.</p>
 
   <h3>2.10 Crash reporting (Firebase Crashlytics)</h3>
   <p>The app uses <strong>Firebase Crashlytics</strong> (Google) to receive <strong>crash reports</strong> and some <strong>unhandled errors</strong> on Android and iOS to improve stability. Reports may include stack traces, device type, app version, and, if you are signed in, the same <strong>technical user ID</strong> (Firebase UID) as for Analytics. In <strong>development</strong> builds, sending to Crashlytics is usually <strong>turned off</strong> to reduce noise. Google processes this data under its privacy policy. Declare Crashlytics in Google Play’s <strong>Data safety</strong> form (often under “diagnostics” / “crash logs”).</p>
+
+  <h3 id="subscription">2.11 Subscription policy (Google Play)</h3>
+  <p>Supplements §2.2, §2.4, and §2.5 for paid offers on <strong>Google Play</strong>.</p>
+  <ul>
+    <li><strong>Payment contract:</strong> with <strong>Google</strong> under <a href="https://play.google.com/intl/en_us/about/play-terms/">Google Play Terms</a> and the offer shown at purchase. WineMaker unlocks features when Play reports a valid entitlement.</li>
+    <li><strong>Access period:</strong> if you cancel auto-renew, you typically keep access until the <strong>end of the paid period</strong> (Google’s billing rules). The app relies on Play for subscription state.</li>
+    <li><strong>End of “cloud sync” subscription:</strong> the app may <strong>copy</strong> personal winemaking data from <strong>Firestore</strong> to local <strong>SQLite</strong>, then <strong>delete</strong> those documents from Firestore, while <strong>keeping your account</strong>. This is <strong>not</strong> account deletion (§9).</li>
+    <li><strong>Refunds:</strong> <strong>Google Play</strong> policy and tools; we do not process card refunds directly.</li>
+    <li><strong>Product support:</strong> email in section 1.</li>
+  </ul>
 
   <hr />
 
@@ -121,7 +135,7 @@
     <li><strong>measure audience and app usage</strong> (Firebase Analytics, via Google);</li>
     <li><strong>diagnose crashes and errors</strong> to fix the app (Firebase Crashlytics, via Google);</li>
     <li>show ads and measure ad performance (via Google), except where disabled by purchase or applicable settings;</li>
-    <li>process in-app purchases through Google Play;</li>
+    <li>process in-app purchases and subscriptions through Google Play and apply entitlements (cloud sync, ads, etc.);</li>
     <li>maintain security, prevent fraud, and meet legal obligations.</li>
   </ul>
 
@@ -152,7 +166,7 @@
 
   <h2>7. Retention</h2>
   <ul>
-    <li><strong>Account and Firestore data:</strong> kept while the account is active; you may request deletion (see section 9). Some data may be retained after closure if the law requires it.</li>
+    <li><strong>Account and Firestore data:</strong> while the account is active. Personal winemaking data in Firestore on mobile mainly while <strong>cloud sync</strong> is active; it may be removed from Firestore after subscription ends (local copy first — §2.11). Account deletion: §9.</li>
     <li><strong>FCM tokens:</strong> updated or removed on sign-out or device change, per how the app works.</li>
     <li><strong>Ad-related data:</strong> per Google’s retention and your settings.</li>
   </ul>
@@ -167,7 +181,7 @@
   <h2>9. Your rights</h2>
   <p>Where <strong>GDPR</strong>, <strong>UK GDPR</strong>, or similar laws apply, you may have rights of <strong>access</strong>, <strong>rectification</strong>, <strong>erasure</strong>, <strong>restriction</strong>, <strong>objection</strong>, <strong>portability</strong>, and to <strong>withdraw consent</strong> where consent is the legal basis.</p>
   <p><strong>To exercise your rights:</strong> contact us at the email in section 1. You may also lodge a complaint with your local data protection authority (e.g. <strong>CNIL</strong> in France, <a href="https://www.cnil.fr">www.cnil.fr</a>; <strong>ICO</strong> in the UK, <a href="https://ico.org.uk">ico.org.uk</a>).</p>
-  <p><strong>Account deletion:</strong> In the Android app, open <strong>Settings</strong>, go to <strong>Account and data</strong>, then <strong>Delete account and data</strong>. This permanently deletes your Firebase Authentication account, cloud profile, recipes, production batches, inventory, calendar events, and your marketplace ratings/replies; it clears related local reminders and removes the push token. Firebase may ask you to reconfirm with password or Google. The app does not offer the same flow on the web—email us at the address in section 1 if needed. See also the <a href="account-deletion.html">account deletion</a> page.</p>
+  <p><strong>Account deletion:</strong> In the Android app, open <strong>Settings</strong> → <strong>Account and data</strong> → <strong>Delete account and data</strong>. This permanently deletes your <strong>Firebase Authentication</strong> account, your <strong>profile document</strong> in Firestore, <strong>recipes, production batches, inventory, and calendar events</strong> in Firestore, <strong>marketplace evaluations and replies</strong> tied to your account, <strong>local SQLite</strong> copies of those user documents, cancels <strong>local production reminders</strong>, and removes the <strong>push token</strong> from your Firestore profile when applicable. Firebase may ask you to reconfirm with password or Google. <strong>Not the same</strong> as <strong>canceling a subscription</strong> (<a href="#subscription">§2.11</a>). The web app does not offer this flow—email us (section 1). See <a href="account-deletion.html">account deletion</a>.</p>
 
   <hr />
 
@@ -185,6 +199,7 @@
   <ul>
     <li><a href="https://policies.google.com/privacy">Google Privacy Policy</a></li>
     <li><a href="https://play.google.com/intl/en_us/about/play-terms/">Google Play Terms of Service</a></li>
+    <li><a href="https://support.google.com/googleplay/answer/2476088">Google Play Help — Subscriptions</a></li>
     <li><a href="https://firebase.google.com/support/privacy">Firebase / Google Cloud privacy</a></li>
   </ul>
 

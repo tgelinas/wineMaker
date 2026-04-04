@@ -54,8 +54,8 @@
 <body>
   <h1>Politique de confidentialité — WineMaker</h1>
   <p class="meta"><strong>Application :</strong> WineMaker (Android — package <code>com.winemaker.app</code>)<br />
-  <strong>Dernière mise à jour :</strong> 30 mars 2026</p>
-  <p class="lang"><a href="privacy_policy_winemaker_en.html">English version</a> · <a href="suppression-compte.html">Suppression de compte</a> · <a href="account-deletion.html">Account deletion (EN)</a></p>
+  <strong>Dernière mise à jour :</strong> 28 mars 2026</p>
+  <p class="lang"><a href="privacy_policy_winemaker_en.html">English version</a> · <a href="#abonnement">Abonnement</a> · <a href="suppression-compte.html">Suppression de compte</a> · <a href="account-deletion.html">Account deletion (EN)</a></p>
 
   <h2>1. Introduction</h2>
   <p>La présente politique décrit comment <strong>WineMaker</strong> (« l’application ») traite les données personnelles lorsque vous l’utilisez.</p>
@@ -74,25 +74,29 @@
   </ul>
 
   <h3>2.2 Données que vous saisissez dans l’application</h3>
-  <p>Les informations que vous enregistrez sont stockées dans une base <strong>Cloud Firestore</strong> associée à votre compte, notamment :</p>
+  <p>Selon la <strong>plateforme</strong> et votre <strong>abonnement</strong> (voir aussi §2.11), les informations enregistrées (recettes, productions, inventaire, calendrier, profil, <strong>marché</strong> le cas échéant) sont traitées ainsi :</p>
   <ul>
-    <li>recettes, productions, inventaire, événements de calendrier ;</li>
-    <li>préférences affichées dans le profil (ex. nom affiché) ;</li>
-    <li>le cas échéant, contenu lié au <strong>marché</strong> (recettes publiques, évaluations, réponses), selon les fonctionnalités que vous utilisez.</li>
+    <li><strong>Web :</strong> stockées dans <strong>Cloud Firestore</strong>, liées à votre compte (UID Firebase) et aux règles du marché.</li>
+    <li><strong>Application mobile :</strong>
+      <ul>
+        <li><strong>Abonnement « synchronisation cloud » actif</strong> (Google Play, si proposé) : données perso de vinification dans <strong>Firestore</strong> pour sauvegarde et multi-appareils.</li>
+        <li><strong>Sans abonnement cloud actif :</strong> ces données perso en <strong>SQLite locale</strong> uniquement ; le <strong>marché</strong> (publications, avis) peut rester dans Firestore selon l’usage.</li>
+      </ul>
+    </li>
   </ul>
-  <p>Ces données sont liées à un <strong>identifiant utilisateur unique</strong> (UID Firebase) et, le cas échéant, à un indicateur de publication publique pour les recettes partagées.</p>
+  <p>La publication sur le marché peut exiger un abonnement actif sur mobile, selon la version et la région.</p>
 
   <h3>2.3 Notifications</h3>
   <ul>
     <li><strong>Notifications locales</strong> (rappels de production / calendrier) : planifiées sur votre appareil ; le contenu des rappels dépend des données que vous avez saisies.</li>
-    <li><strong>Notifications push (Firebase Cloud Messaging)</strong> : un <strong>jeton d’appareil</strong> peut être enregistré sur votre profil utilisateur dans Firestore afin de pouvoir vous adresser des messages via les serveurs de Google, lorsque cette fonctionnalité est activée et que vous avez accordé les autorisations nécessaires sur l’appareil.</li>
+    <li><strong>Notifications push (Firebase Cloud Messaging)</strong> : sur mobile, un <strong>jeton d’appareil</strong> peut être enregistré sur votre <strong>document de profil</strong> Firestore <strong>lorsque la synchronisation cloud est active</strong> (abonnement), pour la livraison via Google si vous accordez les permissions. Sans sync cloud, le jeton n’est en principe pas conservé ainsi côté Firestore.</li>
   </ul>
 
   <h3>2.4 Publicité (Google AdMob)</h3>
   <p>Si les publicités sont affichées dans l’application (sauf si vous avez souscrit à une option « sans publicité » le cas échéant), <strong>Google</strong> peut traiter des données liées à la publicité, notamment un <strong>identifiant publicitaire</strong> et des informations techniques (appareil, interactions), conformément à la <a href="https://policies.google.com/privacy">politique Google AdMob / annonces</a> et aux paramètres de personnalisation des annonces sur votre appareil et votre compte Google.</p>
 
-  <h3>2.5 Achats intégrés (Google Play)</h3>
-  <p>Les achats effectués via <strong>Google Play Billing</strong> sont traités par <strong>Google</strong>. Nous ne recevons pas vos données bancaires complètes ; nous pouvons recevoir un statut d’achat ou d’abonnement nécessaire pour activer les fonctionnalités associées (ex. suppression des publicités).</p>
+  <h3>2.5 Achats intégrés et abonnement (Google Play)</h3>
+  <p>Les achats et <strong>abonnements</strong> passent par <strong>Google Play Billing</strong> ; <strong>Google</strong> gère paiement, facturation et cycle de vie. Nous ne recevons pas vos coordonnées bancaires complètes ; l’app reçoit un <strong>statut d’entitlement</strong> pour activer la <strong>synchronisation cloud</strong>, la <strong>désactivation des publicités</strong> le cas échéant, etc. Prix et durée : flux d’achat Play et fiche produit. Voir <strong>§2.11</strong>.</p>
 
   <h3>2.6 Sécurité et intégrité (Firebase App Check)</h3>
   <p>L’application peut utiliser <strong>Firebase App Check</strong> pour limiter les abus et protéger les backends Google associés au projet.</p>
@@ -101,13 +105,23 @@
   <p>Si vous utilisez la <strong>dictée vocale</strong>, l’audio ou sa transcription peut être traité par les <strong>services de reconnaissance vocale du système</strong> (ex. Google sur Android, Apple sur iOS), selon votre appareil et sa configuration. Ce traitement relève des conditions du fabricant du système d’exploitation et, le cas échéant, de Google ou Apple.</p>
 
   <h3>2.8 Données stockées localement sur l’appareil</h3>
-  <p>Certaines préférences (ex. thème, heure des rappels) peuvent être enregistrées via le stockage local de l’appareil (<strong>SharedPreferences</strong>). Elles ne sont pas synchronisées sur nos serveurs sauf mention contraire explicite dans l’application.</p>
+  <p>Outre la base <strong>SQLite</strong> pour les données de vinification sans sync cloud (ou après reprise locale — §2.11), des <strong>préférences</strong> (thème, rappels) sont dans <strong>SharedPreferences</strong>, non synchronisées sur nos serveurs sauf mention explicite.</p>
 
   <h3>2.9 Mesure d’audience (Firebase Analytics)</h3>
   <p>L’application utilise <strong>Google Analytics for Firebase</strong> pour des statistiques d’usage <strong>agrégées</strong> (parcours d’écrans lorsque les routes sont nommées, événements personnalisés éventuels, etc.). Un identifiant utilisateur côté Analytics peut être associé à votre <strong>UID Firebase</strong> (identifiant technique, distinct de votre adresse e-mail). Ces données sont traitées par <strong>Google</strong> selon sa <a href="https://policies.google.com/privacy">politique de confidentialité</a>. Vous pouvez agir sur la publicité personnalisée et le suivi depuis les <strong>paramètres de votre appareil</strong> et de votre <strong>compte Google</strong>.</p>
 
   <h3>2.10 Rapports de plantages (Firebase Crashlytics)</h3>
   <p>L’application utilise <strong>Firebase Crashlytics</strong> (Google) pour recevoir des <strong>rapports de plantages</strong> et certaines <strong>erreurs non interceptées</strong> sur Android et iOS, afin d’améliorer la stabilité. Les rapports peuvent inclure des traces d’exécution (stack traces), le type d’appareil, la version de l’app et, si vous êtes connecté, le même <strong>identifiant utilisateur technique</strong> (UID Firebase) que pour Analytics. En build de <strong>développement</strong>, l’envoi à Crashlytics est en général <strong>désactivé</strong> pour limiter le bruit. Les données sont traitées par Google selon sa politique de confidentialité. Déclarez Crashlytics dans la fiche <strong>Sécurité des données</strong> du Play Console (souvent sous « diagnostics » / « crash logs »).</p>
+
+  <h3 id="abonnement">2.11 Abonnement (politique spécifique)</h3>
+  <p>Complément aux §2.2, 2.4 et 2.5 pour les offres payantes via <strong>Google Play</strong>.</p>
+  <ul>
+    <li><strong>Contrat de paiement :</strong> avec <strong>Google</strong> selon les <a href="https://play.google.com/intl/fr_fr/about/play-terms/">conditions Google Play</a> et l’offre affichée à l’achat. WineMaker débloque des fonctionnalités lorsque Play indique un entitlement valide.</li>
+    <li><strong>Durée d’accès :</strong> si vous arrêtez le renouvellement, vous gardez en principe l’accès jusqu’à la <strong>fin de la période payée</strong> (règles Google). L’app s’appuie sur l’état communiqué par Play.</li>
+    <li><strong>Fin d’abonnement « sync cloud » :</strong> l’app peut <strong>copier</strong> vos données perso de vinification de <strong>Firestore</strong> vers le <strong>stockage local (SQLite)</strong>, puis <strong>supprimer</strong> ces données de Firestore, tout en <strong>conservant le compte</strong>. Ce n’est <strong>pas</strong> la suppression de compte (§9).</li>
+    <li><strong>Remboursements :</strong> politique et outils <strong>Google Play</strong> ; nous ne traitons pas les remboursements carte nous-mêmes.</li>
+    <li><strong>Support produit :</strong> e-mail section 1.</li>
+  </ul>
 
   <hr />
 
@@ -121,7 +135,7 @@
     <li><strong>mesurer l’audience et l’usage de l’application</strong> (Firebase Analytics, via Google) ;</li>
     <li><strong>diagnostiquer les plantages et erreurs</strong> pour corriger l’application (Firebase Crashlytics, via Google) ;</li>
     <li>afficher de la publicité et mesurer son efficacité (via Google), sauf désactivation liée à un achat ou aux réglages applicables ;</li>
-    <li>traiter les achats intégrés via Google Play ;</li>
+    <li>traiter les achats et abonnements via Google Play et appliquer les droits d’accès (sync cloud, publicités, etc.) ;</li>
     <li>assurer la sécurité, prévenir la fraude et respecter nos obligations légales.</li>
   </ul>
 
@@ -152,7 +166,7 @@
 
   <h2>7. Durée de conservation</h2>
   <ul>
-    <li><strong>Compte et données Firestore :</strong> conservées tant que le compte est actif ; vous pouvez demander la suppression (voir section 9). Certaines données peuvent être conservées après fermeture si la loi l’impose.</li>
+    <li><strong>Compte et données Firestore :</strong> tant que le compte est actif. Sur mobile, les données perso de vinification dans Firestore surtout avec <strong>abonnement cloud</strong> ; elles peuvent être retirées de Firestore après fin d’abonnement (copie locale préalable — §2.11). Suppression de compte : §9.</li>
     <li><strong>Jetons FCM :</strong> mis à jour ou supprimés lors de la déconnexion ou du remplacement de l’appareil, selon le fonctionnement technique de l’application.</li>
     <li><strong>Données publicitaires :</strong> selon les durées définies par Google et vos réglages.</li>
   </ul>
@@ -167,7 +181,7 @@
   <h2>9. Vos droits</h2>
   <p>Dans les conditions prévues par le <strong>RGPD</strong> et les lois locales applicables, vous pouvez exercer vos droits d’<strong>accès</strong>, de <strong>rectification</strong>, d’<strong>effacement</strong>, de <strong>limitation</strong>, d’<strong>opposition</strong>, de <strong>portabilité</strong>, et retirer votre <strong>consentement</strong> lorsqu’il sert de base légale.</p>
   <p><strong>Pour exercer vos droits :</strong> contactez-nous à l’adresse indiquée en section 1. Si vous estimez que vos droits ne sont pas respectés, vous pouvez introduire une réclamation auprès de l’autorité de protection des données de votre pays (en France : la CNIL, <a href="https://www.cnil.fr">www.cnil.fr</a>).</p>
-  <p><strong>Suppression du compte :</strong> depuis l’application Android, menu <strong>Paramètres</strong>, section <strong>Compte et données</strong>, puis <strong>Supprimer le compte et les données</strong>. Cette action supprime définitivement le compte Firebase Authentication, le profil cloud, les recettes, productions, inventaire, événements de calendrier et les avis / réponses du marché vous appartenant, annule les rappels locaux associés et retire le jeton de notification push. Une confirmation par mot de passe ou Google peut être demandée par Firebase. Sur le Web, cette suppression n’est pas proposée dans l’app : contactez-nous à l’adresse de la section 1 si besoin. Voir aussi la page <a href="suppression-compte.html">Suppression de compte</a>.</p>
+  <p><strong>Suppression du compte :</strong> Android — <strong>Paramètres</strong> → <strong>Compte et données</strong> → <strong>Supprimer le compte et les données</strong>. Efface le <strong>compte Firebase Authentication</strong>, le <strong>profil</strong> Firestore, recettes / productions / inventaire / calendrier dans Firestore, <strong>avis et réponses</strong> marché liés au compte, les <strong>copies locales SQLite</strong> associées, annule les <strong>rappels</strong> locaux et retire le <strong>jeton push</strong> du profil si applicable. Réauthentification possible. <strong>Différent</strong> de la résiliation d’abonnement (<a href="#abonnement">§2.11</a>). Web : pas dans l’app — nous contacter (§1). Page <a href="suppression-compte.html">Suppression de compte</a>.</p>
 
   <hr />
 
@@ -185,6 +199,7 @@
   <ul>
     <li><a href="https://policies.google.com/privacy">Règles de confidentialité de Google</a></li>
     <li><a href="https://play.google.com/intl/fr_fr/about/play-terms/">Conditions d’utilisation de Google Play</a></li>
+    <li><a href="https://support.google.com/googleplay/answer/2476088">Aide Google Play — Abonnements</a></li>
     <li><a href="https://firebase.google.com/support/privacy">Informations Firebase / Google Cloud</a></li>
   </ul>
 

@@ -87,8 +87,13 @@
       <li>If Firebase asks you to, confirm your identity (password or Google).</li>
     </ol>
     <p class="warn">
-      This action is <strong>permanent</strong>: your Firebase account, cloud profile, recipes, production batches, inventory, calendar events, and marketplace reviews tied to your account will be erased, to the extent they are stored for your account. Google Play purchases are <strong>not</strong> automatically refunded when you delete your account—see Google Play terms if you need a refund.
+      This action is <strong>permanent</strong>: it deletes your <strong>Firebase Authentication</strong> account, your <strong>profile document</strong> in Firestore, your <strong>recipes, production batches, inventory, and calendar events</strong> in Firestore, <strong>marketplace evaluations and replies</strong> tied to your account, <strong>local</strong> copies of those user documents on the device (app <strong>SQLite</strong> store), cancels <strong>local production reminders</strong>, and removes the <strong>push notification token</strong> from your Firestore profile when it was stored there. <strong>Google Play purchases and subscriptions</strong> are <strong>not</strong> automatically refunded—see <a href="https://support.google.com/googleplay/answer/2476088">Google Play help on subscriptions</a> and Play terms.
     </p>
+  </section>
+
+  <section>
+    <h2>Subscription vs account deletion</h2>
+    <p><strong>Canceling or ending</strong> a “cloud sync” subscription (in <strong>Google Play</strong>) does <strong>not</strong> by itself delete your WineMaker account: the app may copy your personal winemaking data to the device and then remove it from the cloud, as described in the <a href="privacy_policy_winemaker_en.html#subscription">privacy policy (§&nbsp;2.11)</a>. The in-app <strong>Delete account and data</strong> flow above removes the account and the data listed.</p>
   </section>
 
   <section>
@@ -102,14 +107,14 @@
     <h2>Privacy policy</h2>
     <p>For details on how we process personal data:</p>
     <ul>
-      <li><a href="privacy_policy_winemaker_en.html">Privacy policy (English)</a></li>
-      <li><a href="politique_confidentialite_winemaker.html">Politique de confidentialité (français)</a></li>
+      <li><a href="privacy_policy_winemaker_en.html">Privacy policy (English)</a> — subscription: <a href="privacy_policy_winemaker_en.html#subscription">§&nbsp;2.11</a></li>
+      <li><a href="politique_confidentialite_winemaker.html">Politique de confidentialité (français)</a> — abonnement&nbsp;: <a href="politique_confidentialite_winemaker.html#abonnement">§&nbsp;2.11</a></li>
     </ul>
     <p>On Google Play, use the public URL that matches the primary language of your store listing (often the same site base as this GitHub Pages deployment).</p>
   </section>
 
   <footer>
-    <p><strong>WineMaker</strong> · Last updated: March 2026</p>
+    <p><strong>WineMaker</strong> · Last updated: March 28, 2026</p>
   </footer>
 </body>
 </html>

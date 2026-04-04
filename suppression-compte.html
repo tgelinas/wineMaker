@@ -87,8 +87,13 @@
       <li>Si Firebase le demande, confirmez votre identité (mot de passe ou Google).</li>
     </ol>
     <p class="warn">
-      Cette action est <strong>définitive</strong>&nbsp;: votre compte Firebase, votre profil cloud, vos recettes, productions, inventaire, événements de calendrier et vos avis sur le marché seront effacés, dans la mesure où ils sont stockés pour votre compte. Les achats sur Google Play ne sont pas remboursés automatiquement par cette suppression — voir les conditions Google Play si besoin.
+      Cette action est <strong>définitive</strong>&nbsp;: suppression du <strong>compte Firebase Authentication</strong>, du <strong>document de profil</strong> dans Firestore, des <strong>recettes, productions, inventaire, événements de calendrier</strong> vous appartenant dans Firestore, des <strong>évaluations et réponses</strong> du marché liées à votre compte, des <strong>données locales</strong> associées sur l’appareil (copies dans la base <strong>SQLite</strong> de l’app), annulation des <strong>rappels de production</strong> planifiés sur l’appareil et retrait du <strong>jeton de notification push</strong> enregistré sur votre profil Firestore lorsque celui-ci avait été stocké. Les <strong>achats ou abonnements Google Play</strong> ne sont <strong>pas</strong> remboursés automatiquement — voir <a href="https://support.google.com/googleplay/answer/2476088">l’aide Play sur les abonnements</a> et les conditions Google Play.
     </p>
+  </section>
+
+  <section>
+    <h2>Abonnement et suppression de compte</h2>
+    <p>La <strong>résiliation ou la fin d’un abonnement</strong> « synchronisation cloud » (gérée dans <strong>Google Play</strong>) <strong>n’efface pas</strong> votre compte WineMaker à elle seule&nbsp;: l’application peut rapatrier vos données personnelles de vinification sur l’appareil puis les retirer du cloud, selon la <a href="politique_confidentialite_winemaker.html#abonnement">politique de confidentialité (§&nbsp;2.11)</a>. En revanche, la procédure ci-dessus <strong>Supprimer le compte et les données</strong> supprime le compte et l’ensemble des données indiquées.</p>
   </section>
 
   <section>
@@ -102,15 +107,15 @@
     <h2>Politique de confidentialité</h2>
     <p>Pour le détail des traitements de données&nbsp;:</p>
     <ul>
-      <li><a href="politique_confidentialite_winemaker.html">Politique de confidentialité (français)</a></li>
-      <li><a href="privacy_policy_winemaker_en.html">Privacy policy (English)</a></li>
+      <li><a href="politique_confidentialite_winemaker.html">Politique de confidentialité (français)</a> — abonnement&nbsp;: <a href="politique_confidentialite_winemaker.html#abonnement">§&nbsp;2.11</a></li>
+      <li><a href="privacy_policy_winemaker_en.html">Privacy policy (English)</a> — subscription&nbsp;: <a href="privacy_policy_winemaker_en.html#subscription">§&nbsp;2.11</a></li>
       <li><a href="account-deletion.html">Account deletion (English)</a></li>
     </ul>
     <p>Sur Google Play, indiquez l’URL publique de la version qui correspond à la langue principale de votre fiche (souvent la même base que cette page GitHub Pages).</p>
   </section>
 
   <footer>
-    <p><strong>WineMaker</strong> · Dernière mise à jour de cette page&nbsp;: mars 2026 · <a href="account-deletion.html">English</a></p>
+    <p><strong>WineMaker</strong> · Dernière mise à jour de cette page&nbsp;: 28 mars 2026 · <a href="account-deletion.html">English</a></p>
   </footer>
 </body>
 </html>
